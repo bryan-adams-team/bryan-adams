@@ -1,0 +1,38 @@
+create table public.gift_categories (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(name) between 1 and 60),
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now()
+);
+
+create table public.gifts (
+  id uuid primary key default gen_random_uuid(),
+  category_id uuid references public.gift_categories(id) on delete set null,
+  name text not null check (char_length(name) between 1 and 80),
+  description text not null default '',
+  price_text text not null default '',
+  image_path text not null default '',
+  sort_order integer not null default 0,
+  published boolean not null default true,
+  is_sample boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+alter table public.gift_categories enable row level security;
+alter table public.gifts enable row level security;
+
+create policy "Public reads categories"
+  on public.gift_categories for select using (true);
+create policy "Admin manages categories"
+  on public.gift_categories for all to authenticated using (true) with check (true);
+
+create policy "Public reads published gifts"
+  on public.gifts for select using (published = true);
+create policy "Admin manages gifts"
+  on public.gifts for all to authenticated using (true) with check (true);
+
+with c as (
+  insert into public.gift_categories (name, sort_order) values ('Sample category', 1) returning id
+)
+insert into public.gifts (category_id, name, description, price_text, is_sample)
+select id, 'Sample gift', 'This is a sample gift that shows how gifts will look on the site.', 'Sample price', true from c;

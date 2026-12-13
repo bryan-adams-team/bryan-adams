@@ -1,0 +1,50 @@
+create table public.donation_settings (
+  id integer primary key default 1 check (id = 1),
+  campaign_title text not null default 'Charity campaign',
+  campaign_text text not null default '',
+  notice text not null default ''
+);
+
+create table public.donation_methods (
+  id uuid primary key default gen_random_uuid(),
+  kind text not null check (kind in ('bank', 'crypto')),
+  name text not null,
+  enabled boolean not null default false,
+  is_sample boolean not null default true,
+  instructions text not null default '',
+  account_name text not null default '',
+  bank_name text not null default '',
+  account_number text not null default '',
+  network text not null default '',
+  wallet_address text not null default '',
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now()
+);
+
+alter table public.donation_settings enable row level security;
+alter table public.donation_methods enable row level security;
+
+create policy "Public reads donation settings"
+  on public.donation_settings for select using (true);
+create policy "Admin manages donation settings"
+  on public.donation_settings for all to authenticated using (true) with check (true);
+
+create policy "Public reads enabled donation methods"
+  on public.donation_methods for select using (enabled = true);
+create policy "Admin manages donation methods"
+  on public.donation_methods for all to authenticated using (true) with check (true);
+
+insert into public.donation_settings (id, campaign_title, campaign_text, notice) values (
+  1,
+  'Charity campaign',
+  'Campaign details will be published here once they are verified and authorized.',
+  'Only send money to details that the fan team has verified. This site is an independent fan project.'
+);
+
+insert into public.donation_methods
+  (kind, name, enabled, is_sample, instructions, account_name, bank_name, account_number, network, wallet_address, sort_order)
+values
+  ('bank', 'Bank transfer', false, true, 'Sample instructions for local development.', 'SAMPLE ACCOUNT NAME', 'SAMPLE BANK', '0000000000', '', '', 1),
+  ('crypto', 'Bitcoin', false, true, 'Sample instructions for local development.', '', '', '', 'Bitcoin', 'SAMPLE-DO-NOT-USE', 2),
+  ('crypto', 'Ethereum', false, true, 'Sample instructions for local development.', '', '', '', 'Ethereum (ERC-20)', 'SAMPLE-DO-NOT-USE', 3),
+  ('crypto', 'USDT', false, true, 'Sample instructions for local development.', '', '', '', 'USDT (choose the network)', 'SAMPLE-DO-NOT-USE', 4);

@@ -1,0 +1,43 @@
+create table public.contact_settings (
+  id integer primary key default 1 check (id = 1),
+  email_enabled boolean not null default false,
+  display_email text not null default '',
+  intro text not null default ''
+);
+
+create table public.contact_private (
+  id integer primary key default 1 check (id = 1),
+  recipient_email text not null default ''
+);
+
+create table public.contact_platforms (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  url text not null,
+  enabled boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+alter table public.contact_settings enable row level security;
+alter table public.contact_private enable row level security;
+alter table public.contact_platforms enable row level security;
+
+-- Public can read the display settings and ENABLED platforms only
+create policy "Public reads contact settings"
+  on public.contact_settings for select using (true);
+
+create policy "Public reads enabled platforms"
+  on public.contact_platforms for select using (enabled = true);
+
+-- Admin can do everything
+create policy "Admin manages contact settings"
+  on public.contact_settings for all to authenticated using (true) with check (true);
+
+create policy "Admin manages private contact"
+  on public.contact_private for all to authenticated using (true) with check (true);
+
+create policy "Admin manages platforms"
+  on public.contact_platforms for all to authenticated using (true) with check (true);
+
+insert into public.contact_settings (id) values (1);
+insert into public.contact_private (id) values (1);

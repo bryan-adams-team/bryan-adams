@@ -1,0 +1,62 @@
+.mem-list {
+  max-width: 1200px;
+  margin: auto;
+  padding: 80px 6% 20px;
+}
+
+.mem-list h2 {
+  margin: 0 0 30px;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+}
+
+.mem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.mem-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.mem-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+}
+
+.mem-price {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.mem-sample {
+  align-self: flex-start;
+  margin: 0 0 14px;
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.mem-benefits {
+  flex: 1;
+  margin: 0 0 24px;
+  padding-left: 18px;
+  color: #d6d3cd;
+}
+
+.mem-benefits li {
+  margin-bottom: 8px;
+}
+
+.mem-cta {
+  align-self: flex-start;
+  display: inline-block;
+}

@@ -1,0 +1,62 @@
+create table public.membership_payment_settings (
+  id integer primary key default 1 check (id = 1),
+  enabled boolean not null default false,
+  is_sample boolean not null default true,
+  account_name text not null default '',
+  bank_name text not null default '',
+  account_number text not null default '',
+  instructions text not null default '',
+  thanks_message text not null default ''
+);
+
+create table public.membership_orders (
+  id uuid primary key default gen_random_uuid(),
+  reference text unique not null,
+  tier_name text not null,
+  price_text text not null default '',
+  name text not null,
+  email text not null,
+  proof_path text not null,
+  status text not null default 'pending' check (status in ('pending', 'confirmed', 'rejected')),
+  created_at timestamptz not null default now(),
+  confirmed_at timestamptz
+);
+
+alter table public.membership_payment_settings enable row level security;
+alter table public.membership_orders enable row level security;
+
+create policy "Public reads payment details when enabled"
+  on public.membership_payment_settings for select
+  using (enabled = true);
+
+create policy "Admin manages payment settings"
+  on public.membership_payment_settings for all
+  to authenticated using (true) with check (true);
+
+create policy "Admin manages orders"
+  on public.membership_orders for all
+  to authenticated using (true) with check (true);
+
+insert into public.membership_payment_settings
+  (id, enabled, is_sample, account_name, bank_name, account_number, instructions, thanks_message)
+values (
+  1, false, true,
+  'SAMPLE ACCOUNT NAME', 'SAMPLE BANK', '0000000000',
+  'Make the transfer, then upload a screenshot or photo of your receipt as proof of payment.',
+  'Thank you! Your payment has been confirmed and your membership is active.'
+);
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('payment-proofs', 'payment-proofs', false, 5242880,
+        array['image/webp', 'image/jpeg', 'image/png'])
+on conflict (id) do nothing;
+
+create policy "Admin reads payment proofs"
+  on storage.objects for select
+  to authenticated
+  using (bucket_id = 'payment-proofs');
+
+create policy "Admin deletes payment proofs"
+  on storage.objects for delete
+  to authenticated
+  using (bucket_id = 'payment-proofs');

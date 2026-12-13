@@ -1,0 +1,40 @@
+create table public.about_page (
+  id integer primary key default 1 check (id = 1),
+  hero_text text not null default '',
+  body text not null default ''
+);
+
+create table public.milestones (
+  id uuid primary key default gen_random_uuid(),
+  year text not null,
+  title text not null,
+  text text not null default '',
+  sort_order integer not null default 0,
+  published boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+alter table public.about_page enable row level security;
+alter table public.milestones enable row level security;
+
+create policy "Public reads about page"
+  on public.about_page for select using (true);
+create policy "Admin manages about page"
+  on public.about_page for all to authenticated using (true) with check (true);
+
+create policy "Public reads published milestones"
+  on public.milestones for select using (published = true);
+create policy "Admin manages milestones"
+  on public.milestones for all to authenticated using (true) with check (true);
+
+insert into public.about_page (id, hero_text, body) values (
+  1,
+  'A Canadian singer-songwriter and photographer, known for rock anthems, heartfelt ballads and a lifetime on the road.',
+  E'Bryan Adams built his career on honest songwriting and energetic live shows. Decades after his breakthrough, he still tours the world and plays to full arenas.\n\nThis is an independent fan-written introduction. It can be edited from the admin dashboard.'
+);
+
+insert into public.milestones (year, title, text, sort_order) values
+  ('1959', 'Born in Kingston, Ontario', 'Bryan Adams was born in Canada and grew up to become one of its best-known rock artists.', 1),
+  ('1984', 'Reckless', 'The album that made him a global name, with songs such as Run to You, Heaven and Summer of ''69.', 2),
+  ('1991', '(Everything I Do) I Do It for You', 'A worldwide hit that became one of the biggest singles of its era.', 3),
+  ('Today', 'Roll With The Punches', 'His 16th studio album, with a world tour that continues through 2027.', 4);

@@ -1,0 +1,24 @@
+/* One photo pinned to the screen, shared by two pages */
+.pagebg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pagebg-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 16, 16, 0.78) 0%,
+    rgba(16, 16, 16, 0.7) 45%,
+    rgba(16, 16, 16, 0.86) 100%
+  );
+}
+
+/* Let the shared photo show through the page headers */
+.page-hero {
+  background-color: transparent;
+}

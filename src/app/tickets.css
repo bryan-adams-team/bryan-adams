@@ -1,0 +1,61 @@
+.show-btn {
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.show-btn:hover .show-buy {
+  background-image: var(--gold-grad);
+  border-color: transparent;
+  color: #14110a;
+}
+
+.tk-options {
+  display: grid;
+  gap: 16px;
+}
+
+.tk-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 22px 24px;
+  background: rgba(8, 8, 10, 0.5);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.tk-card h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.tk-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.tk-card .tk-price {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.tk-card .hero-primary,
+.tk-card .hero-secondary {
+  margin-top: 10px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.tk-back {
+  display: inline-block;
+  margin-bottom: 16px;
+}

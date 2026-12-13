@@ -1,0 +1,297 @@
+/* ================= Midnight Gold: tokens ================= */
+:root {
+  --background: #0b0b0e;
+  --surface: #14141a;
+  --accent: #d4af6a;
+  --accent-bright: #f2deb0;
+  --foreground: #f6f3ec;
+  --muted: #c2bdb2;
+  --line: rgba(246, 243, 236, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.17);
+  --gold-grad: linear-gradient(120deg, #f7e6bd 0%, #d4af6a 45%, #a9833f 100%);
+  --font-fine: var(--font-cormorant), Georgia, serif;
+}
+
+/* ================= Bigger type ================= */
+html { font-size: 18px; }
+@media (min-width: 1440px) { html { font-size: 19px; } }
+@media (max-width: 640px) { html { font-size: 18.5px; } }
+
+body { background: var(--background); }
+
+/* ================= Glass cards ================= */
+.mem-card,
+.gift-card,
+.don-card,
+.rev-card,
+.contact-done,
+.pay-details {
+  background-color: rgba(14, 14, 18, 0.55);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.035));
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 22px 50px rgba(0, 0, 0, 0.45);
+}
+
+.mem-card,
+.gift-card,
+.don-card,
+.rev-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Sheen that sweeps across a card on hover */
+.mem-card::after,
+.gift-card::after,
+.don-card::after,
+.rev-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.14) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.9s ease;
+  pointer-events: none;
+}
+
+.mem-card:hover::after,
+.gift-card:hover::after,
+.don-card:hover::after,
+.rev-card:hover::after {
+  transform: translateX(120%);
+}
+
+.site-header { border-bottom-color: rgba(212, 175, 106, 0.28); }
+.hero-visual { border-color: rgba(212, 175, 106, 0.35); }
+
+/* ================= Gold shine: text ================= */
+.show-day,
+.mem-price,
+.timeline-year,
+.story-fact dt,
+.gift-price {
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ================= Gold shine: buttons ================= */
+.hero-primary {
+  position: relative;
+  overflow: hidden;
+  background-image: var(--gold-grad);
+  border-color: transparent;
+  color: #14110a;
+  font-weight: 600;
+}
+
+.hero-primary:hover {
+  background-image: var(--gold-grad);
+  filter: brightness(1.08);
+}
+
+.hero-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.55) 50%, transparent 62%);
+  transform: translateX(-130%);
+  animation: sheen 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sheen {
+  0%, 70% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
+}
+
+/* ================= Navbar text (laptops and up) ================= */
+@media (min-width: 1024px) {
+  header .nav-links a:not(.nav-cta) {
+    font-size: clamp(13.5px, 0.95vw, 15.5px);
+  }
+}
+
+/* ================= Alignment rhythm ================= */
+.page-hero-inner { text-align: center; }
+.page-hero p { margin-inline: auto; }
+
+.shows-heading {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.shows-heading p { margin-inline: auto; }
+
+.fan-block-head {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.fan-block-head p { margin-inline: auto; }
+
+.mem-list h2,
+.gift-group h2,
+.mem-status {
+  text-align: center;
+}
+
+.don-intro {
+  margin-inline: auto;
+  text-align: center;
+}
+.don-notice { border-left: 0; border-top: 2px solid var(--accent); }
+
+.gal-head { text-align: right; }
+.gal-head p { margin-left: auto; }
+
+.about-cta { text-align: right; }
+
+.story-facts { text-align: center; }
+.story-fact dd { margin-inline: auto; }
+
+.shows-heading h2::before,
+.fan-block-head h2::before,
+.mem-list h2::before,
+.gift-group h2::before,
+.don-intro h2::before {
+  margin-inline: auto;
+}
+
+.gal-head h2::before,
+.about-cta h2::before {
+  margin-left: auto;
+}
+
+@media (max-width: 850px) {
+  .hero-content { text-align: center; }
+  .hero-content p { margin-inline: auto; }
+  .hero-actions { justify-content: center; }
+  .story-inner h2,
+  .story-content { text-align: center; }
+  .story-inner h2 { margin-inline: auto; }
+  .story-inner h2::before { margin-inline: auto; }
+}
+
+/* ================= Membership cards: centered, fine font ================= */
+.mem-card {
+  align-items: center;
+  text-align: center;
+  padding: 36px 28px 32px;
+}
+
+.mem-card h3 {
+  font-family: var(--font-fine);
+  font-size: 2.2rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.mem-price {
+  font-family: var(--font-fine);
+  font-size: 1.5rem;
+  font-style: italic;
+}
+
+.mem-sample { align-self: center; }
+
+.mem-benefits {
+  width: 100%;
+  padding: 0;
+  list-style: none;
+}
+
+.mem-benefits li {
+  margin: 0;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-fine);
+  font-size: 1.2rem;
+  color: #ece7db;
+}
+
+.mem-cta { align-self: center; }
+
+.mcar-name {
+  font-family: var(--font-fine);
+  font-weight: 600;
+}
+
+/* ================= Shows: clickable ticket rows ================= */
+a.show-row {
+  color: inherit;
+  cursor: pointer;
+}
+
+.show-buy {
+  padding: 8px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+a.show-row:hover .show-buy {
+  background-image: var(--gold-grad);
+  border-color: transparent;
+  color: #14110a;
+}
+
+@media (max-width: 650px) {
+  .show-buy,
+  .show-status { justify-self: start; }
+}
+
+/* ================= Fan experience: clickable items ================= */
+.fan-block-item {
+  position: relative;
+  text-align: center;
+  transition: background 0.3s ease;
+}
+
+.fan-block-item p { margin-inline: auto; }
+
+.fan-block-item h3 a { color: inherit; }
+
+.fan-block-item h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.fan-block-item:hover { background: rgba(212, 175, 106, 0.08); }
+
+.fan-open {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+/* ================= Scroll reveal (supported browsers) ================= */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(36px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@supports (animation-timeline: view()) {
+  .mem-card,
+  .gift-card,
+  .don-card,
+  .rev-card,
+  .gal-item,
+  .fan-block-item,
+  .timeline-item,
+  .show-row,
+  .story-fact {
+    animation: reveal linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}

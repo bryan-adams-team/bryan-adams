@@ -1,0 +1,27 @@
+create table public.enquiries (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(name) between 1 and 120),
+  email text not null check (char_length(email) between 3 and 160),
+  message text not null check (char_length(message) between 1 and 3000),
+  read boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+alter table public.enquiries enable row level security;
+
+-- Visitors can only send an enquiry while email enquiries are switched on
+create policy "Visitors can send enquiries when enabled"
+  on public.enquiries for insert
+  to anon, authenticated
+  with check (
+    exists (select 1 from public.contact_settings where id = 1 and email_enabled)
+  );
+
+create policy "Admin reads enquiries"
+  on public.enquiries for select to authenticated using (true);
+
+create policy "Admin edits enquiries"
+  on public.enquiries for update to authenticated using (true) with check (true);
+
+create policy "Admin deletes enquiries"
+  on public.enquiries for delete to authenticated using (true);

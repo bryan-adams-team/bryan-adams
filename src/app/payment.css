@@ -1,0 +1,124 @@
+.pay-dialog {
+  width: min(92vw, 520px);
+  max-height: 90vh;
+  padding: 0;
+  background: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.pay-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.pay-inner {
+  position: relative;
+  max-height: 90vh;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+.pay-inner h2 {
+  margin: 0 0 6px;
+  padding-right: 40px;
+  font-size: 1.7rem;
+}
+
+.pay-x {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--foreground);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.pay-x:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pay-tier {
+  margin: 0 0 20px;
+  color: var(--accent);
+}
+
+.pay-sendto {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.pay-details {
+  margin: 0 0 16px;
+  padding: 18px 20px;
+  display: grid;
+  gap: 12px;
+  background: #101010;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.pay-details dt {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.pay-details dd {
+  margin: 2px 0 0;
+  font-size: 1.1rem;
+  word-break: break-all;
+}
+
+.pay-instructions {
+  margin: 0 0 22px;
+  color: #d6d3cd;
+  font-size: 0.95rem;
+}
+
+.pay-done {
+  padding: 8px 0 4px;
+}
+
+.pay-done h3 {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+}
+
+.pay-ref {
+  margin: 14px 0 18px;
+  padding: 14px 18px;
+  background: #101010;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  user-select: all;
+}
+
+.mem-status {
+  margin: 36px 0 0;
+}
+
+.status-wrap {
+  max-width: 520px;
+  display: grid;
+  gap: 28px;
+}
+
+.proof-img {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  margin: 0 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}

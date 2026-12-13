@@ -1,0 +1,20 @@
+create policy "Admin can read all shows"
+  on public.shows for select
+  to authenticated
+  using (true);
+
+create policy "Admin can add shows"
+  on public.shows for insert
+  to authenticated
+  with check (true);
+
+create policy "Admin can edit shows"
+  on public.shows for update
+  to authenticated
+  using (true)
+  with check (true);
+
+create policy "Admin can delete shows"
+  on public.shows for delete
+  to authenticated
+  using (true);

@@ -1,0 +1,21 @@
+create table public.site_images (
+  slot text primary key,
+  path text not null,
+  alt text not null default '',
+  credit text not null default '',
+  updated_at timestamptz not null default now()
+);
+
+alter table public.site_images enable row level security;
+
+create policy "Public can read site images"
+  on public.site_images for select using (true);
+
+create policy "Admin can add site images"
+  on public.site_images for insert to authenticated with check (true);
+
+create policy "Admin can edit site images"
+  on public.site_images for update to authenticated using (true) with check (true);
+
+create policy "Admin can delete site images"
+  on public.site_images for delete to authenticated using (true);

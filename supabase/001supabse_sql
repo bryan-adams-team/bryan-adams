@@ -1,0 +1,30 @@
+create table public.shows (
+  id uuid primary key default gen_random_uuid(),
+  date date not null,
+  venue text not null,
+  city text not null,
+  country text not null,
+  sold_out boolean not null default false,
+  published boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+alter table public.shows enable row level security;
+
+create policy "Public can read published shows"
+  on public.shows for select
+  using (published = true);
+
+insert into public.shows (date, venue, city, country, sold_out) values
+  ('2026-12-04', 'Rockhal', 'Esch-sur-Alzette', 'Luxembourg', false),
+  ('2026-12-19', 'Telekom Center Athens', 'Athens', 'Greece', false),
+  ('2027-02-23', 'RAC Arena', 'Perth', 'Australia', false),
+  ('2027-02-26', 'Qudos Bank Arena', 'Sydney', 'Australia', false),
+  ('2027-03-01', 'Brisbane Entertainment Centre', 'Brisbane', 'Australia', false),
+  ('2027-03-04', 'AEC Arena', 'Adelaide', 'Australia', false),
+  ('2027-03-05', 'Rod Laver Arena', 'Melbourne', 'Australia', true),
+  ('2027-03-07', 'Rod Laver Arena', 'Melbourne', 'Australia', false),
+  ('2027-03-10', 'Spark Arena', 'Auckland', 'New Zealand', false),
+  ('2027-03-12', 'Wolfbrook Arena', 'Christchurch', 'New Zealand', false),
+  ('2027-05-09', 'Xiaomi Arena', 'Riga', 'Latvia', false),
+  ('2027-05-10', 'Žalgiris Arena', 'Kaunas', 'Lithuania', false);

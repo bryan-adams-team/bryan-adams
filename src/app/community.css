@@ -1,0 +1,17 @@
+.cm-wrap {
+  max-width: 640px;
+  margin: auto;
+  padding: 80px 6% 100px;
+  display: grid;
+  gap: 24px;
+}
+
+.cm-hint {
+  margin: -4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cm-word {
+  margin: 18px 0;
+}

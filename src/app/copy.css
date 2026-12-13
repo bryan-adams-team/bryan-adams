@@ -1,0 +1,108 @@
+/* ---------- Copy button ---------- */
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 8px 14px;
+  background: rgba(16, 16, 16, 0.45);
+  border: 1px solid rgba(212, 175, 106, 0.55);
+  border-radius: 999px;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.copy-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.copy-btn:hover {
+  background-image: var(--gold-grad);
+  border-color: transparent;
+  color: #14110a;
+}
+
+.copy-btn.is-copied,
+.copy-btn.is-copied:hover {
+  background: rgba(143, 209, 158, 0.14);
+  border-color: #8fd19e;
+  color: #8fd19e;
+}
+
+/* ---------- Donation cards ---------- */
+.don-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.don-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: rgba(212, 175, 106, 0.12);
+  border: 1px solid rgba(212, 175, 106, 0.4);
+  color: var(--accent);
+  font-size: 1.3rem;
+}
+
+.don-card h3 {
+  margin: 0 0 10px;
+}
+
+.don-rows {
+  display: grid;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.pay-rows {
+  margin-bottom: 16px;
+}
+
+.don-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  background: rgba(8, 8, 10, 0.5);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.don-row-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.don-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.don-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  word-break: break-all;
+  color: var(--foreground);
+}
+
+@media (max-width: 480px) {
+  .don-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .copy-btn {
+    justify-content: center;
+  }
+}
