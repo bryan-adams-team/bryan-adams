@@ -1,0 +1,33 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+}
+
+.brand-custom {
+  width: auto;
+  max-width: 190px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.brand-text {
+  display: block;
+  line-height: 1.1;
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .brand-mark { width: 34px; height: 34px; }
+  .brand-custom { width: auto; max-width: 140px; height: 34px; }
+}
+
+@media (max-width: 1023px) {
+  .brand-mark { width: 40px; height: 40px; }
+  .brand-custom { width: auto; max-width: 150px; height: 40px; }
+}

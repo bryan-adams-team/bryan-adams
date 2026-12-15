@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useState } from "react";
@@ -17,6 +18,8 @@ export type NavLabels = {
   contact: string;
   donate: string;
   cta: string;
+  logoUrl: string | null;
+  showName: boolean;
 };
 
 type NavLink = { href: string; label: string };
@@ -73,13 +76,26 @@ export default function Navbar({ labels }: { labels: NavLabels }) {
   ];
 
   const close = () => setOpen(false);
+  const custom = Boolean(labels.logoUrl);
 
   return (
     <header className="site-header">
       <nav className="navbar" aria-label="Main">
         <Link href="/" className="brand" onClick={close}>
-          {labels.brand}
-          <small>{labels.tagline}</small>
+          <Image
+            src={labels.logoUrl ?? "/logo-mark.svg"}
+            alt={labels.showName ? "" : labels.brand}
+            width={custom ? 160 : 46}
+            height={46}
+            className={custom ? "brand-mark brand-custom" : "brand-mark"}
+            priority
+          />
+          {labels.showName && (
+            <span className="brand-text">
+              {labels.brand}
+              <small>{labels.tagline}</small>
+            </span>
+          )}
         </Link>
 
         <ul id="nav-links" className="nav-links" data-open={open}>

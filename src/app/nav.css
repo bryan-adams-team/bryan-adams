@@ -1,10 +1,13 @@
-/* ---------- Desktop and laptop (1024px and wider): links in a row ---------- */
+/* ---------- Laptop and desktop: logo left, links spread evenly ---------- */
 
 .navbar {
-  max-width: 1440px;
-  min-height: 80px;
-  padding: 0 4%;
-  gap: clamp(14px, 2vw, 32px);
+  max-width: 1320px;
+  min-height: 84px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 40px);
 }
 
 .brand {
@@ -12,20 +15,20 @@
   white-space: nowrap;
 }
 
-.brand small {
-  white-space: nowrap;
-  font-size: 0.74rem;
-}
-
 .nav-links {
+  flex: 1;
+  max-width: 1000px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.7vw, 30px);
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .nav-links a {
   white-space: nowrap;
-  font-size: clamp(0.82rem, 0.95vw, 0.95rem);
 }
 
 .nav-links .nav-cta {
@@ -36,22 +39,24 @@
   display: none;
 }
 
-/* Medium laptops: hide the extra button, Membership is already in the links */
+/* Medium laptops: the extra gold button is hidden, Membership is already in the links */
 @media (min-width: 1024px) and (max-width: 1199px) {
   .nav-cta-item {
     display: none;
   }
 }
 
-/* ---------- Tablets and phones (under 1024px): Menu button ---------- */
+/* ---------- Tablets and phones: Menu button ---------- */
 
 @media (max-width: 1023px) {
   .navbar {
     min-height: 72px;
+    padding: 0 5%;
   }
 
   .nav-toggle {
     display: block;
+    margin-left: auto;
   }
 
   .nav-links {
@@ -59,9 +64,12 @@
     top: 100%;
     left: 0;
     right: 0;
+    max-width: none;
+    margin: 0;
     display: none;
     flex-direction: column;
     align-items: stretch;
+    justify-content: flex-start;
     gap: 0;
     background: var(--surface);
     border-bottom: 1px solid var(--line);
@@ -86,4 +94,10 @@
     padding: 14px 16px;
     text-align: center;
   }
+}
+
+/* ---------- Final touch: show rows stay still on hover ---------- */
+
+.show-row:hover {
+  padding-left: 0;
 }

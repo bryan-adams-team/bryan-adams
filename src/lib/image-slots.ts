@@ -20,6 +20,7 @@ export const IMAGE_SLOTS = [
   { key: "donate", label: "Donate page header (optional extra photo)" },
   { key: "gifts", label: "Gifts page header (optional extra photo)" },
   { key: "reviews", label: "Reviews page header (optional extra photo)" },
+  { key: "site_logo", label: "Site logo (navbar and footer)" },
 ] as const;
 
 export type SlotKey = (typeof IMAGE_SLOTS)[number]["key"];

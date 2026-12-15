@@ -12,6 +12,7 @@ import "./bg.css";
 import "./gifts.css";
 import "./polish.css";
 import "./design.css";
+import "./logo.css"
 import "./nav.css";
 import NavbarShell from "@/components/layout/NavbarShell";
 import Footer from "@/components/layout/Footer";

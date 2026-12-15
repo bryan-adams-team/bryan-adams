@@ -220,6 +220,7 @@ export const FIELDS = [
   { group: "shows", key: "tk_qty", label: "Ticket window: number of tickets label", value: "Number of tickets" },
   { group: "shows", key: "tk_back", label: "Ticket window: back button", value: "Back to options" },
   { group: "shows", key: "ticket_thanks", label: "Thank-you message after you confirm a ticket payment", multiline: true, value: "Thank you! Your payment has been confirmed. The fan team will contact you about your tickets." },
+  { group: "navfoot", key: "brand_show_name", label: "Show the site name text next to the logo (type yes or no)", value: "yes" },
 ] as const satisfies readonly Field[];
 
 export type ContentKey = (typeof FIELDS)[number]["key"];
